@@ -9,7 +9,6 @@ namespace Nextcloud\Psalm\Checker;
 use Psalm\CodeLocation;
 use Psalm\Plugin\EventHandler\AfterFunctionLikeAnalysisInterface;
 use Psalm\Plugin\EventHandler\Event\AfterFunctionLikeAnalysisEvent;
-use Psalm\Type\TaintKindGroup;
 
 class AppFrameworkTainter implements AfterFunctionLikeAnalysisInterface {
 	public static function afterStatementAnalysis(AfterFunctionLikeAnalysisEvent $event): ?bool {
@@ -31,8 +30,7 @@ class AppFrameworkTainter implements AfterFunctionLikeAnalysisInterface {
 			$event->getCodebase()->addTaintSource(
 				$expr_type,
 				$expr_identifier,
-				TaintKindGroup::ALL_INPUT,
-				new CodeLocation($event->getStatementsSource(), $param)
+				code_location: new CodeLocation($event->getStatementsSource(), $param)
 			);
 		}
 
